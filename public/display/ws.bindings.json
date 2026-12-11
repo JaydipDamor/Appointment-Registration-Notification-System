@@ -1,0 +1,5 @@
+[
+  { "event": "message", "type": "state",  "action": "applyState" },
+  { "event": "message", "type": "called", "action": "announceCall" },
+  { "event": "message", "type": "error",  "action": "showServerError" }
+]

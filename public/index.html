@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment Registration &amp; Notification System</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/css/app.css">
+<style>
+  .home { max-width: 860px; margin: 0 auto; padding: 56px 24px; }
+  .home__title { margin: 0 0 8px; font-size: 30px; }
+  .home__lead  { margin: 0 0 32px; color: var(--ink-soft); }
+  .home__grid  { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 680px) { .home__grid { grid-template-columns: 1fr; } }
+  .home__foot  { margin-top: 32px; font-size: 13px; color: var(--ink-faint); }
+  .home__foot code { background: var(--surface); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main class="home">
+  <h1 class="home__title">Appointment Registration &amp; Notification System</h1>
+  <p class="home__lead">
+    Two interfaces sharing one JSON file and one WebSocket.
+    Open them in separate windows to watch a call travel from the desk to the screen.
+  </p>
+
+  <div class="home__grid">
+    <a class="linkcard" href="/registration/">
+      <h2 class="linkcard__title">Registration &amp; Doctor Desk</h2>
+      <p class="linkcard__text">
+        Register patients, issue appointment numbers, call a patient and move
+        each appointment between Waiting, Called and Completed.
+      </p>
+    </a>
+
+    <a class="linkcard" href="/display/">
+      <h2 class="linkcard__title">Waiting Room Display</h2>
+      <p class="linkcard__text">
+        Shows the appointment being called right now, who is up next, and plays
+        a chime plus a spoken announcement on every new call.
+      </p>
+    </a>
+  </div>
+
+  <p class="home__foot">
+    Several display screens are supported: open
+    <code>/display/?screen=lobby</code> and <code>/display/?screen=pharmacy</code>
+    at the same time. The JSON API lives under <code>/api/v1/appointments</code>.
+  </p>
+</main>
+</body>
+</html>

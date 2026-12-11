@@ -1,0 +1,5 @@
+[
+  { "event": "submit", "action": "submitRegistration" },
+  { "event": "click",  "action": "runControlAction" },
+  { "event": "change", "action": "changeStatus" }
+]

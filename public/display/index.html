@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now Serving - Waiting Room Display</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/display.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "@keshavsoft/json-to-dom": "/vendor/@keshavsoft/json-to-dom/src/index.js",
+    "@keshavsoft/json-to-tag": "/vendor/@keshavsoft/json-to-tag/src/index.js",
+    "spec-to-dom": "/vendor/spec-to-dom/src/index.js",
+    "json-traversal": "/vendor/json-traversal/src/index.js",
+    "json-to-tag-validate": "/vendor/json-to-tag-validate/src/index.js",
+    "spec-repo": "/vendor/spec-repo/src/index.js",
+    "dom-primitive-bindings": "/vendor/dom-primitive-bindings/src/index.js",
+    "dom-primitive-controller": "/vendor/dom-primitive-controller/src/index.js",
+    "dom-primitive-engine": "/vendor/dom-primitive-engine/src/index.js",
+    "ws-primitive-bindings": "/vendor/ws-primitive-bindings/src/index.js"
+  }
+}
+</script>
+</head>
+
+<body class="display-body">
+<div id="app">
+
+  <header class="display-bar">
+    <span class="display-bar__title">Clinic Waiting Room</span>
+    <span id="screenLabel" class="screen-label">Screen: main</span>
+    <div class="display-bar__spacer"></div>
+
+    <!-- Browsers only allow audio after a real click, so the viewer enables it
+         once; the choice is remembered in localStorage. -->
+    <button id="soundToggle" class="btn btn--ghost btn--sm" type="button" data-action="toggleSound">
+      Enable sound
+    </button>
+    <button class="btn btn--ghost btn--sm" type="button" data-action="fullscreen">
+      Fullscreen
+    </button>
+
+    <span id="connectionBadge" class="conn is-connecting">Connecting</span>
+  </header>
+
+  <!-- All three regions are compiled from JSON specs by @keshavsoft/json-to-dom. -->
+  <main class="display-main">
+    <section id="currentCall" aria-live="assertive"></section>
+    <aside id="upNext"></aside>
+  </main>
+
+  <footer class="display-foot">
+    <div id="summary"></div>
+  </footer>
+
+</div>
+
+<script type="module" src="./index.js"></script>
+</body>
+</html>

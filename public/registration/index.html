@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration &amp; Doctor Desk - Appointment System</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/css/app.css">
+
+<!--
+  Import map: the page imports KeshavSoft packages by their real npm names.
+  The server maps /vendor/* straight onto node_modules, so the browser runs the
+  exact versions listed in package.json - no bundler and no CDN.
+-->
+<script type="importmap">
+{
+  "imports": {
+    "@keshavsoft/json-to-dom": "/vendor/@keshavsoft/json-to-dom/src/index.js",
+    "@keshavsoft/json-to-tag": "/vendor/@keshavsoft/json-to-tag/src/index.js",
+    "spec-to-dom": "/vendor/spec-to-dom/src/index.js",
+    "json-traversal": "/vendor/json-traversal/src/index.js",
+    "json-to-tag-validate": "/vendor/json-to-tag-validate/src/index.js",
+    "spec-repo": "/vendor/spec-repo/src/index.js",
+    "dom-primitive-bindings": "/vendor/dom-primitive-bindings/src/index.js",
+    "dom-primitive-controller": "/vendor/dom-primitive-controller/src/index.js",
+    "dom-primitive-engine": "/vendor/dom-primitive-engine/src/index.js",
+    "ws-primitive-bindings": "/vendor/ws-primitive-bindings/src/index.js"
+  }
+}
+</script>
+</head>
+
+<body>
+<!--
+  #app is the single delegation container. dom-primitive-bindings attaches one
+  listener per event type here; every button inside, including rows rendered
+  later by json-to-dom, is handled without re-binding anything.
+-->
+<div id="app">
+
+  <header class="appbar">
+    <div class="appbar__brand">
+      <span class="appbar__mark" aria-hidden="true">+</span>
+      <span>
+        <span class="appbar__title">Registration &amp; Doctor Desk</span><br>
+        <span class="appbar__subtitle">Appointment Registration &amp; Notification System</span>
+      </span>
+    </div>
+    <div class="appbar__spacer"></div>
+    <nav class="appbar__links">
+      <a class="btn btn--ghost btn--sm" href="/display/" target="_blank" rel="noopener">Open display screen</a>
+    </nav>
+    <span id="connectionBadge" class="conn is-connecting">Connecting</span>
+  </header>
+
+  <main class="page">
+    <div class="layout">
+
+      <!-- ------------------------------------------- A. register a patient -->
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Register a patient</h2>
+            <p class="panel__hint">The appointment number is issued by the server.</p>
+          </div>
+        </div>
+
+        <div class="panel__body">
+          <!-- No onsubmit attribute: dom.bindings.json routes "submit" to the
+               submitRegistration action. -->
+          <form id="registrationForm" autocomplete="off">
+            <label class="field">
+              <span class="field__label">Patient name</span>
+              <input class="field__input" type="text" name="patientName"
+                     placeholder="e.g. Asha Rao" required maxlength="60">
+            </label>
+
+            <label class="field">
+              <span class="field__label">Mobile number</span>
+              <input class="field__input" type="tel" name="mobile"
+                     placeholder="10 digits, e.g. 9876543210"
+                     inputmode="numeric" required>
+              <span class="field__hint">Spaces, +91 and dashes are cleaned automatically.</span>
+            </label>
+
+            <button class="btn btn--primary btn--block" type="submit">
+              Register &amp; issue number
+            </button>
+          </form>
+
+          <div id="formFeedback" class="feedback" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------ B. queue and controls -->
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Appointment queue</h2>
+            <p id="nowServing" class="panel__hint">Loading&hellip;</p>
+          </div>
+          <div class="panel__spacer"></div>
+          <button class="btn btn--primary btn--sm" type="button" data-action="callNext">
+            Call next patient
+          </button>
+          <button class="btn btn--ghost btn--sm" type="button" data-action="reset">
+            Clear queue
+          </button>
+        </div>
+
+        <div class="panel__body">
+          <!-- Both containers are filled by @keshavsoft/json-to-dom. -->
+          <div id="queueCounts"></div>
+        </div>
+
+        <div id="appointmentsTable"></div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<script type="module" src="./index.js"></script>
+</body>
+</html>

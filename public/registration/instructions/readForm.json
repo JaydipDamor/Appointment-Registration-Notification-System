@@ -1,0 +1,19 @@
+[
+  {
+    "narration": "Start at the element that raised the submit event and resolve its form.",
+    "sourcePath": { "fileName": "root" },
+    "func": "closest",
+    "arguments": { "selector": "form" }
+  },
+  {
+    "narration": "Collect every named control inside that form.",
+    "sourcePath": { "fileName": "previous" },
+    "func": "querySelectorAll",
+    "arguments": { "selector": "input[name], select[name], textarea[name]" }
+  },
+  {
+    "narration": "Read each control into a plain object keyed by its name attribute.",
+    "sourcePath": { "fileName": "previous" },
+    "func": "mapNamedValues"
+  }
+]

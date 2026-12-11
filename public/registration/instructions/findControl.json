@@ -1,0 +1,8 @@
+[
+  {
+    "narration": "Walk up from whatever was clicked until an element that declares data-action is found. This is what lets one listener serve every button in the table.",
+    "sourcePath": { "fileName": "root" },
+    "func": "closest",
+    "arguments": { "selector": "[data-action]" }
+  }
+]

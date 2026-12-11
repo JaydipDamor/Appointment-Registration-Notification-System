@@ -1,0 +1,21 @@
+# Render.com blueprint.
+#
+# Deploy:
+#   1. push this repository to GitHub
+#   2. render.com -> New -> Blueprint -> pick the repository
+#   3. Render reads this file and the service is live in a few minutes
+#
+# The free plan supports WebSocket connections, so the display screen updates
+# live on the deployed URL exactly as it does locally.
+services:
+  - type: web
+    name: appointment-notifier
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

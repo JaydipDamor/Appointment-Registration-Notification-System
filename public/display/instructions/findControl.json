@@ -1,0 +1,8 @@
+[
+  {
+    "narration": "Find the nearest element that declares a data-action value.",
+    "sourcePath": { "fileName": "root" },
+    "func": "closest",
+    "arguments": { "selector": "[data-action]" }
+  }
+]
