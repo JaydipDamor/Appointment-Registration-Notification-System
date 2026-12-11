@@ -99,7 +99,16 @@ const register = async (input) => {
   return created;
 };
 
-/** UPDATE - generic patch, used by the status dropdown and the edit form. */
+/**
+ * UPDATE - generic patch, used by the status dropdown and the edit form.
+ *
+ * Setting the status to "Called" here must do everything the Call button does,
+ * not just change a field. Otherwise a row can read "Called" while
+ * `currentCallId` still points elsewhere, and the display screen shows nobody
+ * even though the queue says somebody was called. So this path reuses the same
+ * rule as `call()`: the appointment becomes the current call, and any other
+ * appointment that was "Called" is closed.
+ */
 const update = async (id, patch = {}) => {
   if (patch.status !== undefined && !isValidStatus(patch.status)) {
     throw new AppointmentError(`"${patch.status}" is not a valid status.`, 422);
@@ -110,6 +119,10 @@ const update = async (id, patch = {}) => {
   await store.update((database) => {
     const index = findIndexOrThrow(database, id);
     const previous = database.appointments[index];
+    const now = new Date().toISOString();
+
+    const nextStatus = patch.status ?? previous.status;
+    const becomesCalled = nextStatus === STATUS.CALLED;
 
     // Only these fields may ever be changed from outside; `id`,
     // `appointmentNumber` and `registeredAt` are immutable by design.
@@ -117,18 +130,26 @@ const update = async (id, patch = {}) => {
       ...previous,
       patientName: patch.patientName ?? previous.patientName,
       mobile: patch.mobile ?? previous.mobile,
-      status: patch.status ?? previous.status,
-      calledAt: patch.status === STATUS.CALLED ? new Date().toISOString() : previous.calledAt,
-      completedAt: patch.status === STATUS.COMPLETED ? new Date().toISOString() : previous.completedAt
+      status: nextStatus,
+      // Stamp only on the transition, so editing a name does not restamp it.
+      calledAt: becomesCalled && previous.status !== STATUS.CALLED ? now : previous.calledAt,
+      completedAt: nextStatus === STATUS.COMPLETED ? now : previous.completedAt
     };
 
-    const appointments = [...database.appointments];
-    appointments[index] = updated;
+    const appointments = database.appointments.map((item, itemIndex) => {
+      if (itemIndex === index) return updated;
 
-    // If this appointment stopped being "Called", it must leave the display.
-    const currentCallId = database.currentCallId === id && updated.status !== STATUS.CALLED
-      ? null
-      : database.currentCallId;
+      // Keep the one-Called invariant: anybody else still Called is closed.
+      if (becomesCalled && item.status === STATUS.CALLED) {
+        return { ...item, status: STATUS.COMPLETED, completedAt: now };
+      }
+
+      return item;
+    });
+
+    const currentCallId = becomesCalled
+      ? id
+      : (database.currentCallId === id ? null : database.currentCallId);
 
     return { ...database, appointments, currentCallId };
   });

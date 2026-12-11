@@ -122,6 +122,57 @@ test("status can be set directly, and clears the display when it is no longer Ca
   assert.equal(after.current, null, "the display is cleared");
 });
 
+test("choosing Called in the dropdown behaves exactly like the Call button", async () => {
+  // Regression: setting the status directly used to change the field without
+  // setting currentCallId, so the row read "Called" while the display screen
+  // still showed nobody.
+  await api("/api/v1/appointments/reset", { method: "POST" });
+
+  const { body: first } = await api("/api/v1/appointments", {
+    method: "POST",
+    body: JSON.stringify({ patientName: "Dropdown One", mobile: "9876543210" })
+  });
+  const { body: second } = await api("/api/v1/appointments", {
+    method: "POST",
+    body: JSON.stringify({ patientName: "Dropdown Two", mobile: "9876543211" })
+  });
+
+  await api(`/api/v1/appointments/${first.appointment.id}`, {
+    method: "PUT",
+    body: JSON.stringify({ status: "Called" })
+  });
+
+  const { body: afterFirst } = await api("/api/v1/display/state");
+  assert.equal(afterFirst.current?.id, first.appointment.id, "the display now shows this patient");
+  assert.ok(afterFirst.current.calledAt, "calledAt is stamped");
+
+  // Calling a second one through the dropdown must close the first.
+  await api(`/api/v1/appointments/${second.appointment.id}`, {
+    method: "PUT",
+    body: JSON.stringify({ status: "Called" })
+  });
+
+  const { body: afterSecond } = await api("/api/v1/display/state");
+  assert.equal(afterSecond.current?.id, second.appointment.id);
+  assert.equal(afterSecond.counts.called, 1, "never two Called rows at once");
+  assert.equal(afterSecond.counts.completed, 1, "the first was closed");
+});
+
+test("editing a name does not disturb the current call", async () => {
+  const { body: before } = await api("/api/v1/display/state");
+  const calledId = before.current.id;
+
+  await api(`/api/v1/appointments/${calledId}`, {
+    method: "PUT",
+    body: JSON.stringify({ patientName: "Renamed Patient" })
+  });
+
+  const { body: after } = await api("/api/v1/display/state");
+  assert.equal(after.current?.id, calledId, "still the current call");
+  assert.equal(after.current.patientName, "Renamed Patient");
+  assert.equal(after.current.calledAt, before.current.calledAt, "calledAt was not restamped");
+});
+
 test("an unknown status is refused", async () => {
   const { body: state } = await api("/api/v1/display/state");
   const id = state.appointments[0].id;
