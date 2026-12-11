@@ -15,7 +15,7 @@ reaches every display in the building instantly.
 
 | | |
 | --- | --- |
-| **Live URL** | _add the Render URL here after deploying_ |
+| **Live URL** | **https://appointment-notifier-hxhf.onrender.com** |
 | **Repository** | https://github.com/JaydipDamor/Appointment-Registration-Notification-System |
 | **Stack** | Node.js · Hono · native WebSocket · HTML/CSS/JS · JSON file storage |
 
@@ -253,6 +253,11 @@ Connect to `/ws?role=display&screen=lobby`.
 3. Render reads [`render.yaml`](render.yaml) and builds. First deploy takes
    two or three minutes.
 4. Add the resulting `https://<name>.onrender.com` URL to the table at the top.
+
+This project is deployed at
+**<https://appointment-notifier-hxhf.onrender.com>** — the hostname carries a
+suffix because the service name in `render.yaml` was already taken by another
+Render user, and Render subdomains are globally unique.
 
 The free plan supports WebSocket connections, so the live site behaves exactly
 like the local one.
